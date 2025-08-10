@@ -7,19 +7,21 @@ import { Message } from "@/types/message";
 import { fakeAiCall } from "@/utils/fake-ai-call";
 import { shouldShowDaySeparator } from "@/utils/should-show-day-seperator";
 import { Ionicons } from "@expo/vector-icons";
+import { useHeaderHeight } from "@react-navigation/elements";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Pressable, SafeAreaView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ChatScreen() {
     const insets = useSafeAreaInsets();
+    const headerHeight = useHeaderHeight(); 
     const [keyboardOpen, setKeyboardOpen] = useState(false);
 
     useEffect(() => {
       const showSub = Keyboard.addListener("keyboardDidShow", () => setKeyboardOpen(true));
       const hideSub = Keyboard.addListener("keyboardDidHide", () => {
         setKeyboardOpen(false);
-        console.log("keyboardOpen:", keyboardOpen, "keyboardVerticalOffset:", keyboardOpen ? insets.bottom : 0);
+        console.log("keyboardOpen:", keyboardOpen, "keyboardVerticalOffset:", keyboardOpen ? insets.bottom : 0, "headerHeight:", headerHeight, "insets:", insets);
       });
       return () => {
         showSub.remove();
@@ -143,7 +145,7 @@ export default function ChatScreen() {
       <KeyboardAvoidingView
         style={{ flex: 1, }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={keyboardOpen ? insets.bottom : -40}
+        keyboardVerticalOffset={keyboardOpen ? insets.bottom : -insets.top}
       >
         <View>
           <FlatList
