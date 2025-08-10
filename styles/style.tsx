@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
     alignSelf: "flex-start",
     backgroundColor: "#202c33",
     marginLeft: 12,
-    marginBottom: 6,
+    //marginBottom: 6,
     padding: 8,
     borderRadius: 16,
     gap: 6,
@@ -115,14 +115,13 @@ export const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: "#1f2c33",
     backgroundColor: "#111b21",
-    marginBottom: 6,
+    //marginBottom: 6,
   },
   inputWrap: {
     flex: 1,
     borderRadius: 20,
     backgroundColor: "#202c33",
-    paddingHorizontal: 12,
-    paddingVertical: 6
+    paddingHorizontal: 12
   },
   input: {
     color: "#e9edef",

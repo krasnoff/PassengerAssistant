@@ -7,12 +7,25 @@ import { Message } from "@/types/message";
 import { fakeAiCall } from "@/utils/fake-ai-call";
 import { shouldShowDaySeparator } from "@/utils/should-show-day-seperator";
 import { Ionicons } from "@expo/vector-icons";
-import { useCallback, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, SafeAreaView, TextInput, View } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Pressable, SafeAreaView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ChatScreen() {
     const insets = useSafeAreaInsets();
+    const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+    useEffect(() => {
+      const showSub = Keyboard.addListener("keyboardDidShow", () => setKeyboardOpen(true));
+      const hideSub = Keyboard.addListener("keyboardDidHide", () => {
+        setKeyboardOpen(false);
+        console.log("keyboardOpen:", keyboardOpen, "keyboardVerticalOffset:", keyboardOpen ? insets.bottom : 0);
+      });
+      return () => {
+        showSub.remove();
+        hideSub.remove();
+      };
+    }, []);
 
   // Seed with a couple of messages
   const [messages, setMessages] = useState<Message[]>([
@@ -120,13 +133,19 @@ export default function ChatScreen() {
   const keyExtractor = useCallback((m: Message) => m.id, []);
 
   return (
-    <SafeAreaView style={[styles.safe, {flex: 1}]}>
+    <SafeAreaView style={{
+        backgroundColor: "#0b141a", 
+        flex: 1, 
+        paddingBottom: keyboardOpen ? 0 : insets.bottom,
+        paddingTop: insets.top,
+        alignItems: "baseline"
+      }}>
       <KeyboardAvoidingView
-        style={[styles.flex, {flex: 1}]}
+        style={{ flex: 1, }}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={insets.bottom}
+        keyboardVerticalOffset={keyboardOpen ? insets.bottom : -40}
       >
-        <View style={styles.container}>
+        <View>
           <FlatList
             ref={listRef}
             data={messages}
@@ -143,7 +162,10 @@ export default function ChatScreen() {
 
           {isTyping && <TypingIndicator />}
 
-          <View style={styles.inputBar} accessibilityValue={{ text: "form" }}>
+          <View style={[
+              styles.inputBar,
+              !keyboardOpen && { marginBottom: 0 }, // Only add margin when keyboard is closed
+            ]} accessibilityValue={{ text: "form" }}>
             {/* Optional: attach button
             <Pressable style={styles.iconBtn} onPress={() => {}} accessibilityRole="button" accessibilityLabel="Attach file">
               <Ionicons name="add" size={22} />
