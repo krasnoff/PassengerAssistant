@@ -8,6 +8,7 @@ import { fakeAiCall } from "@/utils/fake-ai-call";
 import { shouldShowDaySeparator } from "@/utils/should-show-day-seperator";
 import { Ionicons } from "@expo/vector-icons";
 import { useHeaderHeight } from "@react-navigation/elements";
+import { useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Pressable, SafeAreaView, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,6 +17,8 @@ export default function ChatScreen() {
     const insets = useSafeAreaInsets();
     const headerHeight = useHeaderHeight(); 
     const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+    const router = useRouter();
 
     useEffect(() => {
       const showSub = Keyboard.addListener("keyboardDidShow", () => setKeyboardOpen(true));
@@ -168,11 +171,11 @@ export default function ChatScreen() {
               styles.inputBar,
               !keyboardOpen && { marginBottom: 0 }, // Only add margin when keyboard is closed
             ]} accessibilityValue={{ text: "form" }}>
-            {/* Optional: attach button
-            <Pressable style={styles.iconBtn} onPress={() => {}} accessibilityRole="button" accessibilityLabel="Attach file">
+            {//Optional: attach button
+            <Pressable style={styles.iconBtn} onPress={() => router.push("/storybook")} accessibilityRole="button" accessibilityLabel="Attach file">
               <Ionicons name="add" size={22} />
             </Pressable>
-            */}
+            }
             <View style={[styles.inputWrap, { minHeight: 40, height: Math.max(40, inputHeight) }]}>
               <TextInput
                 style={[styles.input, { height: Math.max(40, inputHeight), textAlign: isRTL ? "right" : "left" }]}

@@ -14,6 +14,7 @@ export default function RootLayout() {
         }
     }}>
       <Stack.Screen name="chat-screen" options={{ title: 'Home', headerShown: false }} />
+      <Stack.Screen name="storybook" options={{ title: 'storybook', headerShown: false }} />
     </Stack>
   );
 }
