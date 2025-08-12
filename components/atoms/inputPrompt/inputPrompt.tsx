@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 
 export interface InputPromptProps {
@@ -6,15 +7,21 @@ export interface InputPromptProps {
 }
 
 export const InputPrompt = (({ value, changeHandler }: InputPromptProps) => {
-    
+    const [isFocused, setIsFocused] = useState(false);
+
     return (
-        <View style={styles.viewWrapper}>
-            <TextInput 
-                placeholder="Type your message here..." 
-                style={styles.textInput} 
+        <View style={[
+            styles.viewWrapper,
+            { borderColor: isFocused ? "#40C4FF" : "#D0D1DB" } // Blue when focused
+        ]}>
+            <TextInput
+                placeholder="Type your message here..."
+                style={styles.textInput}
                 placeholderTextColor="#888"
                 value={value}
                 onChangeText={changeHandler}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => setIsFocused(false)}
             />
         </View>
     );
