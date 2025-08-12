@@ -1,0 +1,41 @@
+import { StyleSheet, TextInput, View } from "react-native";
+
+export interface InputPromptProps {
+    value: string;
+    changeHandler: (str: string) => void;
+}
+
+export const InputPrompt = (({ value, changeHandler }: InputPromptProps) => {
+    
+    return (
+        <View style={styles.viewWrapper}>
+            <TextInput 
+                placeholder="Type your message here..." 
+                style={styles.textInput} 
+                placeholderTextColor="#888"
+                value={value}
+                onChangeText={changeHandler}
+            />
+        </View>
+    );
+});
+
+export const styles = StyleSheet.create({
+    viewWrapper: {
+        width: '100%',
+        height: 51,
+        alignItems: 'center',
+        borderColor: '#D0D1DB',
+        borderWidth: 1,
+        borderRadius: 8,
+        flexDirection: 'row'
+    },
+    textInput: {
+        width: '100%',
+        paddingHorizontal: 10,
+        fontSize: 16,
+        lineHeight: 19,
+        color: '#2C2D3A',
+        fontFamily: 'Roboto'
+    },
+});
