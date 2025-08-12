@@ -20,13 +20,17 @@ type Story = StoryObj<typeof meta>;
 export const Basic: Story = {
   args: {
     canSend: true,
-    sendMessage: () => {},
+    sendMessage: () => {
+      console.log("Message sent!");
+    },
   },
 };
 
 export const Disabled: Story = {
   args: {
     canSend: false,
-    sendMessage: () => {},
+    sendMessage: () => {
+      console.log("Message not sent!");
+    },
   },
 };
