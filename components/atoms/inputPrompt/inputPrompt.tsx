@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { StyleSheet, TextInput, useColorScheme, View } from "react-native";
 
 export interface InputPromptProps {
     value: string;
@@ -8,15 +8,16 @@ export interface InputPromptProps {
 
 export const InputPrompt = (({ value, changeHandler }: InputPromptProps) => {
     const [isFocused, setIsFocused] = useState(false);
+    const colorScheme = useColorScheme();
 
     return (
         <View style={[
             styles.viewWrapper,
-            { borderColor: isFocused ? "#40C4FF" : "#D0D1DB" } // Blue when focused
+            { borderColor: isFocused ? "#40C4FF" : colorScheme === 'dark' ? '#8688A1' : '#D0D1DB' } // Blue when focused
         ]}>
             <TextInput
                 placeholder="Type your message here..."
-                style={styles.textInput}
+                style={[styles.textInput, { color: colorScheme === 'dark' ? '#FFFFFF' : '#2C2D3A' }]}
                 placeholderTextColor="#888"
                 value={value}
                 onChangeText={changeHandler}
