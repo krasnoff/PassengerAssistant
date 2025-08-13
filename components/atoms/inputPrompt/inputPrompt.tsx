@@ -19,6 +19,7 @@ export const InputPrompt = (({ value, changeHandler }: InputPromptProps) => {
                 placeholder="Type your message here..."
                 style={[styles.textInput, { color: colorScheme === 'dark' ? '#FFFFFF' : '#2C2D3A' }]}
                 placeholderTextColor="#888"
+                multiline={true}
                 value={value}
                 onChangeText={changeHandler}
                 onFocus={() => setIsFocused(true)}
