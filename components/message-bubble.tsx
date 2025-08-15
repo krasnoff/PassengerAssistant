@@ -38,6 +38,12 @@ export function MessageBubble({
           <Text style={styles.timeText}>{timeLabel}</Text>
         </View>
       </View>
+
+      {isMe && isFirstAfterOther && (
+        <View style={styles.avatar} accessible accessibilityLabel="Assistant avatar">
+          <Ionicons name="chatbubble-ellipses" size={16} color="#4b5563" />
+        </View>
+      )}
     </View>
   );
 }
