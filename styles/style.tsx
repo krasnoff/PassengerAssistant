@@ -80,7 +80,7 @@ export const styles = StyleSheet.create({
     backgroundColor: "#2a3942",
   },
   separatorText: {
-    color: "#9aa0a6",
+    color: "#FFFFFF",
     fontSize: 12,
     backgroundColor: "#0b141a",
     paddingHorizontal: 8,

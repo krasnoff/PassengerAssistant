@@ -19,14 +19,14 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
 
     return (
         <View style={[styles.row, alignStyle]}>
-            {/* {!isMe && isFirstAfterOther && (
-                <View style={styles.avatar} accessible accessibilityLabel="Assistant avatar">
-                    <Ionicons name="chatbubble-ellipses" size={16} color="#4b5563" />
+            {!isMe && isFirstAfterOther && (
+                <View style={styles.marginTop}>
+                    
                 </View>
-            )} */}
+            )}
 
             <View 
-                style={[styles.bubble, bubbleStyle, corner]} 
+                style={[styles.bubble, bubbleStyle, corner, isMe && styles.alignSelfRight]} 
                 accessibilityRole="text"
                 accessible={true}
                 accessibilityLabel={(isMe ? 'Me: ' : 'Them: ') + message.text + ' time: ' + timeLabel}
@@ -41,12 +41,6 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
                     <Text style={[styles.timeText, isMe && styles.messageTextColorWhite]}>{timeLabel}</Text>
                 </View>
             </View>
-
-            {/* {isMe && isFirstAfterOther && (
-                <View style={styles.avatar} accessible accessibilityLabel="Assistant avatar">
-                    <Ionicons name="chatbubble-ellipses" size={16} color="#4b5563" />
-                </View>
-            )} */}
         </View>
     );
 };
@@ -72,7 +66,7 @@ export const styles = StyleSheet.create({
         flexDirection: isRTL ? "row-reverse" : "row",
         alignItems: "flex-end",
         marginVertical: 2,
-        width: "80%",
+        width: "100%",
     },
     avatar: {
         width: 26,
@@ -112,5 +106,14 @@ export const styles = StyleSheet.create({
         color: "#D0D1DB",
         fontSize: 11,
         marginLeft: "auto",
+    },
+    alignSelfRight: {
+        alignSelf: "flex-end",
+    },
+    alignSelfLeft: {
+        alignSelf: "flex-start",
+    },
+    marginTop: {
+        marginTop: 8,
     },
 });
