@@ -25,8 +25,13 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
                 </View>
             )} */}
 
-            <View style={[styles.bubble, bubbleStyle, corner]} accessibilityRole="text">
-                <Text selectable style={[styles.messageText, isMe && styles.messageTextColorWhite]}>
+            <View 
+                style={[styles.bubble, bubbleStyle, corner]} 
+                accessibilityRole="text"
+                accessible={true}
+                accessibilityLabel={(isMe ? 'Me: ' : 'Them: ') + message.text + ' time: ' + timeLabel}
+            >
+                <Text importantForAccessibility="no-hide-descendants" selectable style={[styles.messageText, isMe && styles.messageTextColorWhite]}>
                     {message.text}
                 </Text>
 
