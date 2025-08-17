@@ -5,13 +5,15 @@ import { StyleSheet, View } from 'react-native';
 
 export interface ChatBoxProps {
     submitMessageHandler: (str: string) => void;
+    textChangeHandler: (str: string) => void;
 }
 
-export const ChatBox: React.FC<ChatBoxProps> = ({ submitMessageHandler }: ChatBoxProps) => {
+export const ChatBox: React.FC<ChatBoxProps> = ({ submitMessageHandler, textChangeHandler }: ChatBoxProps) => {
     const [value, setValue] = useState('');
 
     const changeHandler = (str: string) => {
         setValue(str);
+        textChangeHandler(str);
     };
 
     const onPress = (str: string) => {

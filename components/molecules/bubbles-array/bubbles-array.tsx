@@ -2,16 +2,26 @@ import { SingleBubble } from '@/components/atoms/single-bubble/single-bubble';
 import { DaySeparator } from '@/components/day-seperator';
 import { Message } from '@/types/message';
 import { shouldShowDaySeparator } from "@/utils/should-show-day-seperator";
-import React, { useCallback, useRef } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
+import { FlatList, Platform, StyleSheet, View } from 'react-native';
 
 export interface BubblesArrayProps {
     messages: Message[];
 }
 
-export const BubblesArray = ({ messages }: BubblesArrayProps) => {
+export type BubblesArrayHandle = {
+    scrollToBottom: () => void;
+};
+
+export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({ messages }, ref) => {
     const listRef = useRef<FlatList<Message>>(null);
-    
+
+    useImperativeHandle(ref, () => ({
+        scrollToBottom: () => {
+            listRef.current?.scrollToOffset({ offset: 0, animated: true });
+        },
+    }));
+
     const renderItem = useCallback(
         ({ item, index }: { item: Message; index: number }) => {
             const previous = messages[index + 1];
@@ -33,7 +43,7 @@ export const BubblesArray = ({ messages }: BubblesArrayProps) => {
     const keyExtractor = useCallback((m: Message) => m.id, []);
 
     return (
-        <View>
+        <View style={{ height: '100%' }}>
             <FlatList
                 ref={listRef}
                 data={messages}
@@ -46,10 +56,14 @@ export const BubblesArray = ({ messages }: BubblesArrayProps) => {
                 removeClippedSubviews
                 initialNumToRender={20}
                 windowSize={12}
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                style={[{ flex: 1 }]}
+                {...(Platform.OS === 'web' ? { className: 'hide-scrollbar' } : {})}
             />
         </View>
     );
-};
+});
 
 export const styles = StyleSheet.create({
     listContent: { paddingVertical: 8, paddingHorizontal: 12 },
@@ -57,4 +71,14 @@ export const styles = StyleSheet.create({
         marginTop: 8,
     },
 });
+
+// Hide scrollbar for web (Chrome, Safari, Opera, Firefox, IE)
+if (typeof document !== 'undefined') {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .hide-scrollbar::-webkit-scrollbar { display: none !important; }
+        .hide-scrollbar { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    `;
+    document.head.appendChild(style);
+}
 
