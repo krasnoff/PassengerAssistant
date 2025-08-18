@@ -111,26 +111,28 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={{
-        backgroundColor: "#FFFFFF", 
+        backgroundColor: "white", 
         flex: 1, 
-        paddingBottom: keyboardOpen ? 0 : insets.bottom,
         paddingTop: insets.top,
-        alignItems: "baseline"
+        paddingBottom: insets.bottom,
+        alignItems: "baseline",
+        borderWidth: 1,
+        
       }}>
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={{ flex: 1,  }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : keyboardOpen ? 0 : -insets.top}
       >
         <StatusBar
               style='dark'
             />
-        <View style={styles.wrapper}>
+        <View style={[styles.wrapper]}>
           <View style={[styles.bubblesContainer]}>
             <BubblesArray ref={bubblesRef} messages={messages} />
             {isTyping && <TypingIndicator />}
           </View>
-          <View style={styles.chatBoxContainer}>
+          <View style={[styles.chatBoxContainer]}>
             <ChatBox submitMessageHandler={sendMessage} textChangeHandler={setInput} />
           </View>
         </View>
@@ -150,13 +152,14 @@ const styles = StyleSheet.create({
   },
   chatBoxContainer: {
     alignItems: "center",
-    backgroundColor: '#FFFFFF'
+    backgroundColor: '#FFFFFF',
+    paddingTop: 15,
+    paddingBottom: 15,
   },
   bubblesContainer: {
-    flex: 1,
+    
     justifyContent: "flex-end",
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 10
+    paddingTop: 12
   }
 });
