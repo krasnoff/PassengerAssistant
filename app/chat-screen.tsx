@@ -117,16 +117,26 @@ export default function ChatScreen() {
         paddingBottom: insets.bottom,
         alignItems: "baseline",
         borderWidth: 1,
-        
       }}>
+      {/* Solid background behind StatusBar for edge-to-edge */}
+      <View style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: insets.top,
+        backgroundColor: 'white',
+        zIndex: 10,
+      }} pointerEvents="none" />
       <KeyboardAvoidingView
-        style={{ flex: 1,  }}
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : keyboardOpen ? 0 : -insets.top}
       >
         <StatusBar
-              style='dark'
-            />
+          style='dark'
+          backgroundColor="white"
+        />
         <View style={[styles.wrapper]}>
           <View style={[styles.bubblesContainer]}>
             <BubblesArray ref={bubblesRef} messages={messages} />
@@ -157,7 +167,6 @@ const styles = StyleSheet.create({
     paddingBottom: 15,
   },
   bubblesContainer: {
-    
     justifyContent: "flex-end",
     paddingHorizontal: 16,
     paddingTop: 12
