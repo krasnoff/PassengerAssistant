@@ -14,6 +14,7 @@ export type BubblesArrayHandle = {
 };
 
 export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({ messages }, ref) => {
+
     const listRef = useRef<FlatList<Message>>(null);
 
     useImperativeHandle(ref, () => ({
@@ -21,6 +22,22 @@ export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({
             listRef.current?.scrollToOffset({ offset: 0, animated: true });
         },
     }));
+
+    // Use a ref to track if we should scroll after content changes
+    const shouldScrollRef = React.useRef(false);
+
+    // Set flag when messages change
+    React.useEffect(() => {
+        shouldScrollRef.current = true;
+    }, [messages.length]);
+
+    // Handler for content size change
+    const handleContentSizeChange = () => {
+        if (shouldScrollRef.current) {
+            listRef.current?.scrollToOffset({ offset: 0, animated: true });
+            shouldScrollRef.current = false;
+        }
+    };
 
     const renderItem = useCallback(
         ({ item, index }: { item: Message; index: number }) => {
@@ -59,6 +76,7 @@ export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
                 style={[{ flex: 1 }]}
+                onContentSizeChange={handleContentSizeChange}
                 {...(Platform.OS === 'web' ? { className: 'hide-scrollbar' } : {})}
             />
         </View>
