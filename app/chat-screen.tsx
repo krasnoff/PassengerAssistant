@@ -113,36 +113,27 @@ export default function ChatScreen() {
     <SafeAreaView style={{
         backgroundColor: "white", 
         flex: 1, 
-        paddingTop: insets.top,
+        paddingTop: 0,
         paddingBottom: insets.bottom,
         alignItems: "baseline",
-        borderWidth: 1,
+        borderWidth: 0,
       }}>
       {/* Solid background behind StatusBar for edge-to-edge */}
-      <View style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: insets.top,
-        backgroundColor: 'white',
-        zIndex: 10,
-      }} pointerEvents="none" />
+      
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : keyboardOpen ? 0 : -insets.top}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
       >
         <StatusBar
           style='dark'
-          backgroundColor="white"
         />
         <View style={[styles.wrapper]}>
           <View style={[styles.bubblesContainer]}>
             <BubblesArray ref={bubblesRef} messages={messages} />
             {isTyping && <TypingIndicator />}
           </View>
-          <View style={[styles.chatBoxContainer]}>
+          <View style={[styles.chatBoxContainer, {paddingBottom: keyboardOpen ? insets.top + 10 : 0}]}>
             <ChatBox submitMessageHandler={sendMessage} textChangeHandler={setInput} />
           </View>
         </View>
