@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     container: {
         flexDirection: 'row',
         alignItems: 'center',
-        height: 51,
+        minHeight: 51,
         width: 345
     },
     inputContainer: {
