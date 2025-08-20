@@ -1,5 +1,5 @@
+import { DaySeparator } from '@/components/atoms/day-seperator/day-seperator';
 import { SingleBubble } from '@/components/atoms/single-bubble/single-bubble';
-import { DaySeparator } from '@/components/day-seperator';
 import { Message } from '@/types/message';
 import { shouldShowDaySeparator } from "@/utils/should-show-day-seperator";
 import { useRouter } from 'expo-router';

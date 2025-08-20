@@ -1,18 +1,21 @@
 
 import Constants from "expo-constants";
 import { Stack } from "expo-router";
-import { Platform, StatusBar as RNStatusBar, View } from "react-native";
+import { Platform, StatusBar as RNStatusBar, useColorScheme, View } from "react-native";
 
 const STATUSBAR_HEIGHT = Platform.OS === 'ios' ? 44 : RNStatusBar.currentHeight || Constants.statusBarHeight || 24;
 const STATUSBAR_BG = '#ffffff';
+const STATUSBAR_BG_DARK = '#000000';
 
 export default function RootLayout() {
+  const colorScheme = useColorScheme();
+
   return (
     <>
-      <View style={{ height: STATUSBAR_HEIGHT, backgroundColor: STATUSBAR_BG, width: '100%' }} />
+      <View style={{ height: STATUSBAR_HEIGHT, backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG, width: '100%' }} />
       <Stack screenOptions={{
           headerStyle: {
-            backgroundColor: STATUSBAR_BG,
+            backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG,
           },
           headerTintColor: '#fff',
           headerTitleAlign: 'center',

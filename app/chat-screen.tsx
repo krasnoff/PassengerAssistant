@@ -4,18 +4,16 @@ import { TypingIndicator } from "@/components/typing-indicator";
 import { Message } from "@/types/message";
 import { fakeAiCall } from "@/utils/fake-ai-call";
 import { useHeaderHeight } from "@react-navigation/elements";
-import { useRouter } from "expo-router";
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Keyboard, KeyboardAvoidingView, Platform, SafeAreaView, StyleSheet, View } from "react-native";
+import { Keyboard, KeyboardAvoidingView, Platform, SafeAreaView, StyleSheet, useColorScheme, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ChatScreen() {
     const insets = useSafeAreaInsets();
     const headerHeight = useHeaderHeight(); 
     const [keyboardOpen, setKeyboardOpen] = useState(false);
-
-    const router = useRouter();
+    const colorScheme = useColorScheme();
 
     useEffect(() => {
       const showSub = Keyboard.addListener("keyboardDidShow", () => {
@@ -111,7 +109,7 @@ export default function ChatScreen() {
 
   return (
     <SafeAreaView style={{
-        backgroundColor: "white", 
+        backgroundColor: colorScheme === 'dark' ? "black" : "white", 
         flex: 1, 
         paddingTop: 0,
         paddingBottom: insets.bottom,
@@ -128,12 +126,12 @@ export default function ChatScreen() {
         <StatusBar
           style='dark'
         />
-        <View style={[styles.wrapper]}>
+        <View style={[styles.wrapper, colorScheme === 'dark' ? styles.wrapperDark : null]}>
           <View style={[styles.bubblesContainer]}>
             <BubblesArray ref={bubblesRef} messages={messages} />
             {isTyping && <TypingIndicator />}
           </View>
-          <View style={[styles.chatBoxContainer, {paddingBottom: keyboardOpen ? insets.top + 10 : 0}]}>
+          <View style={[styles.chatBoxContainer, colorScheme === 'dark' ? styles.chatBoxContainerDark : null, {paddingBottom: keyboardOpen ? insets.top + 10 : 0}]}>
             <ChatBox submitMessageHandler={sendMessage} textChangeHandler={setInput} />
           </View>
         </View>
@@ -151,11 +149,17 @@ const styles = StyleSheet.create({
     marginRight: 5,
     marginLeft: 5,
   },
+  wrapperDark: {
+    backgroundColor: '#2C2D3A'
+  },
   chatBoxContainer: {
     alignItems: "center",
     backgroundColor: '#FFFFFF',
     paddingTop: 15,
     paddingBottom: 15,
+  },
+  chatBoxContainerDark: {
+    backgroundColor: '#000000'
   },
   bubblesContainer: {
     justifyContent: "flex-end",
