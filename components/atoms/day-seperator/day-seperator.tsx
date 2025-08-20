@@ -13,7 +13,7 @@ export function DaySeparator({ ts }: { ts: number }) {
   return (
     <View style={styles.separatorWrap} accessible accessibilityLabel={label}>
       <View style={[styles.separatorLine, colorScheme === 'dark' ? { backgroundColor: '#FFFFFF' } : { backgroundColor: '#2a3942' }]} />
-      <Text style={[styles.separatorText, colorScheme === 'dark' ? { color: '#FFFFFF' } : { color: '#000000' }]}>{label}</Text>
+      <Text style={[styles.separatorText, colorScheme === 'dark' ? { color: '#000000' } : { color: '#FFFFFF' }]}>{label}</Text>
       <View style={[styles.separatorLine, colorScheme === 'dark' ? { backgroundColor: '#FFFFFF' } : { backgroundColor: '#2a3942' }]} />
     </View>
   );
