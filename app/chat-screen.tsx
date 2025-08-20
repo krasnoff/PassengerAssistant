@@ -1,6 +1,6 @@
+import { TypingIndicator } from "@/components/atoms/typing-indicator/typing-indicator";
 import { BubblesArray, BubblesArrayHandle } from "@/components/molecules/bubbles-array/bubbles-array";
 import { ChatBox } from "@/components/molecules/chat-box/chat-box";
-import { TypingIndicator } from "@/components/typing-indicator";
 import { Message } from "@/types/message";
 import { fakeAiCall } from "@/utils/fake-ai-call";
 import { useHeaderHeight } from "@react-navigation/elements";
