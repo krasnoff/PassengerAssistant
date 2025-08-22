@@ -124,7 +124,7 @@ export default function ChatScreen() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
       >
         <StatusBar
-          style='dark'
+          style={colorScheme === 'dark' ? 'light' : 'dark'}
         />
         <View style={[styles.wrapper, colorScheme === 'dark' ? styles.wrapperDark : null]}>
           <View style={[styles.bubblesContainer]}>
