@@ -1,0 +1,41 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install deps after cleanup",
+			"type": "shell",
+			"command": "yarn install",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Clean install after adding peers",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-lc",
+				"rm -f package-lock.json && rm -rf node_modules && yarn cache clean && yarn install"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Reinstall after aligning versions",
+			"type": "shell",
+			"command": "yarn install",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			],
+			"group": "build"
+		}
+	]
+}
