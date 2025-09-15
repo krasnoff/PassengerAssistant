@@ -1,5 +1,6 @@
 import { isRTL } from '@/types/is-rtl';
 import { Message } from '@/types/message';
+import { useRouter } from 'expo-router';
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
@@ -13,9 +14,7 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
     const alignStyle = isMe ? styles.meRow : styles.themRow;
     const bubbleStyle = isMe ? styles.meBubble : styles.themBubble;
     const corner = isMe ? styles.meCorner : styles.themCorner;
-
-    const ts = new Date(message.createdAt);
-    const timeLabel = ts.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const router = useRouter();
 
     return (
         <View style={[styles.row, alignStyle]}>
@@ -29,16 +28,15 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
                 style={[styles.bubble, bubbleStyle, corner, isMe && styles.alignSelfRight]} 
                 accessibilityRole="text"
                 accessible={true}
-                accessibilityLabel={(isMe ? 'Me: ' : 'Them: ') + message.text + ' time: ' + timeLabel}
+                
             >
-                <Text importantForAccessibility="no-hide-descendants" selectable style={[styles.messageText, isMe && styles.messageTextColorWhite]}>
+                <Text onLongPress={() => router.push("/storybook")} importantForAccessibility="no-hide-descendants" selectable style={[styles.messageText, isMe && styles.messageTextColorWhite]}>
                     {message.text}
                 </Text>
 
                 <View style={styles.metaRow}>
                     {message.pending && <ActivityIndicator size="small" />}
                     {message.error && <Text style={styles.errorText}>• {message.error}</Text>}
-                    <Text style={[styles.timeText, isMe && styles.messageTextColorWhite]}>{timeLabel}</Text>
                 </View>
             </View>
         </View>

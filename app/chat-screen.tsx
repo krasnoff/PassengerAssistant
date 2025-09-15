@@ -34,19 +34,16 @@ export default function ChatScreen() {
       id: "m3",
       role: "assistant",
       text: "Hey! I’m your AI. Ask me anything 🤖",
-      createdAt: Date.now() - 1000 * 60 * 60 * 2,
     },
     {
       id: "m2",
       role: "user",
       text: "Great—can you help me draft a message?",
-      createdAt: Date.now() - 1000 * 60 * 60 * 2 + 30_000,
     },
     {
       id: "m1",
       role: "assistant",
       text: "Sure. What tone are you going for?",
-      createdAt: Date.now() - 1000 * 60 * 60 * 2 + 60_000,
     },
   ]);
 
@@ -67,7 +64,6 @@ export default function ChatScreen() {
       id: tempId,
       role: "user",
       text,
-      createdAt: Date.now(),
       pending: true,
     };
 
@@ -90,7 +86,6 @@ export default function ChatScreen() {
           id: `ai-${Date.now()}`,
           role: "assistant",
           text: replyText,
-          createdAt: Date.now(),
         };
         setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
         return [aiMessage, ...updated];

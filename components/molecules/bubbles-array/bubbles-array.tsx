@@ -1,10 +1,8 @@
-import { DaySeparator } from '@/components/atoms/day-seperator/day-seperator';
 import { SingleBubble } from '@/components/atoms/single-bubble/single-bubble';
 import { Message } from '@/types/message';
-import { shouldShowDaySeparator } from "@/utils/should-show-day-seperator";
 import { useRouter } from 'expo-router';
 import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export interface BubblesArrayProps {
     messages: Message[];
@@ -44,10 +42,10 @@ export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({
     const renderItem = useCallback(
         ({ item, index }: { item: Message; index: number }) => {
             const previous = messages[index + 1];
-            const showDay = shouldShowDaySeparator(item.createdAt, previous?.createdAt);
+            
             return (
                 <View style={styles.marginTop}>
-                    {showDay && <Pressable onLongPress={() => router.push("/storybook")}><DaySeparator ts={item.createdAt} /></Pressable>}
+                    
                     <SingleBubble
                         message={item}
                         isMe={item.role === "user"}
@@ -63,6 +61,7 @@ export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({
 
     return (
         <View style={{ height: '100%' }}>
+            <Pressable onLongPress={() => router.push("/storybook")}><Text>Show Storybook</Text></Pressable>
             <FlatList
                 ref={listRef}
                 data={messages}
