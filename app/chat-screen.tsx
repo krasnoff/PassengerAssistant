@@ -54,6 +54,8 @@ export default function ChatScreen() {
   const canSend = input.trim().length > 0;
 
   const sendMessage = useCallback(async () => {
+    console.log("sendMessage called", process.env.EXPO_PUBLIC_BASE_URL);
+    
     if (!canSend) return;
 
     const text = input.trim();
