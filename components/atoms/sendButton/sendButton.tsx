@@ -9,11 +9,17 @@ export interface SendButtonProps {
 export const SendButton = (({ canSend, sendMessage }: SendButtonProps) => {
     return (
         <Pressable
-            style={[styles.sendBtn, !canSend && styles.sendBtnDisabled]}
+            key={canSend ? 'enabled' : 'disabled'}
+            style={({ pressed }) => [
+                styles.sendBtn,
+                !canSend && styles.sendBtnDisabled,
+                pressed && canSend && styles.sendBtnPressed,
+            ]}
             onPress={sendMessage}
             disabled={!canSend}
             accessibilityRole="button"
             accessibilityLabel="Send message"
+            accessibilityState={{ disabled: !canSend }}
             android_ripple={canSend ? {
                 color: "rgba(255,255,255,0.25)",
                 radius: 24,
@@ -38,6 +44,9 @@ export const styles = StyleSheet.create({
         elevation: 4, // Android shadow
         justifyContent: "center", // Center vertically
         alignItems: "center",     // Center horizontally
+    },
+    sendBtnPressed: {
+        backgroundColor: "#00B0FF",
     },
     sendBtnDisabled: {
         backgroundColor: "#cbd5e1",
