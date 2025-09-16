@@ -6,8 +6,9 @@ import { fakeAiCall } from "@/utils/fake-ai-call";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Keyboard, KeyboardAvoidingView, Platform, SafeAreaView, StyleSheet, useColorScheme, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Keyboard, KeyboardAvoidingView, Platform, StyleSheet, useColorScheme, View } from "react-native";
+// Use SafeAreaView from react-native-safe-area-context (RN SafeAreaView is deprecated)
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ChatScreen() {
     const insets = useSafeAreaInsets();

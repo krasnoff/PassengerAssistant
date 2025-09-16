@@ -48,3 +48,16 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Safe area usage
+
+This app uses `react-native-safe-area-context` for insets and safe area rendering:
+
+- The root layout (`app/_layout.tsx`) wraps the app with `SafeAreaProvider`.
+- Screens use `SafeAreaView` and `useSafeAreaInsets` from `react-native-safe-area-context`. The deprecated `SafeAreaView` from `react-native` is not used.
+
+If you add new screens, prefer importing from `react-native-safe-area-context`:
+
+```tsx
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+```
