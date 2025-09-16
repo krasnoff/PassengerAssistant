@@ -31,7 +31,7 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
                 
             >
                 <Text onLongPress={() => router.push("/storybook")} importantForAccessibility="no-hide-descendants" selectable style={[styles.messageText, isMe && styles.messageTextColorWhite]}>
-                    {message.text}
+                    {message.content}
                 </Text>
 
                 <View style={styles.metaRow}>

@@ -1,8 +1,9 @@
 import { TypingIndicator } from "@/components/atoms/typing-indicator/typing-indicator";
 import { BubblesArray, BubblesArrayHandle } from "@/components/molecules/bubbles-array/bubbles-array";
 import { ChatBox } from "@/components/molecules/chat-box/chat-box";
+import { Methods } from "@/enums/methods.enum";
+import useFetchData from "@/hooks/use-fetch-data";
 import { Message } from "@/types/message";
-import { fakeAiCall } from "@/utils/fake-ai-call";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -15,6 +16,7 @@ export default function ChatScreen() {
     const headerHeight = useHeaderHeight(); 
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const colorScheme = useColorScheme();
+    const { data, error, loading, fetchData } = useFetchData('api/actions', Methods.POST, {});
 
     useEffect(() => {
       const showSub = Keyboard.addListener("keyboardDidShow", () => {
@@ -30,23 +32,7 @@ export default function ChatScreen() {
     }, []);
 
   // Seed with a couple of messages
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "m3",
-      role: "assistant",
-      text: "Hey! I’m your AI. Ask me anything 🤖",
-    },
-    {
-      id: "m2",
-      role: "user",
-      text: "Great—can you help me draft a message?",
-    },
-    {
-      id: "m1",
-      role: "assistant",
-      text: "Sure. What tone are you going for?",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
 
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -54,9 +40,8 @@ export default function ChatScreen() {
 
   const canSend = input.trim().length > 0;
 
+  // initiate sending a message
   const sendMessage = useCallback(async () => {
-    console.log("sendMessage called", process.env.EXPO_PUBLIC_BASE_URL);
-    
     if (!canSend) return;
 
     const text = input.trim();
@@ -66,44 +51,47 @@ export default function ChatScreen() {
     const userMessage: Message = {
       id: tempId,
       role: "user",
-      text,
+      content: text,
       pending: true,
     };
 
-  setMessages((prev) => [userMessage, ...prev]);
-  setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
-
-    try {
-      // === Plug your AI call here ===
-      // Example: const replyText = await callYourAI(text, history);
-      setIsTyping(true);
-      const replyText = await fakeAiCall(text); // demo stub
-      setIsTyping(false);
-
-      // Mark user message as sent (remove pending), then add AI reply
-      setMessages((prev) => {
-        const updated = prev.map((m) =>
-          m.id === tempId ? { ...m, pending: false } : m
-        );
-        const aiMessage: Message = {
-          id: `ai-${Date.now()}`,
-          role: "assistant",
-          text: replyText,
-        };
-        setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
-        return [aiMessage, ...updated];
-      });
-    } catch (err: any) {
-      setIsTyping(false);
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === tempId
-            ? { ...m, pending: false, error: err?.message ?? "Failed to send" }
-            : m
-        )
-      );
-    }
+    setMessages((prev) => [userMessage, ...prev]);
+    setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
   }, [canSend, input]);
+
+  // handle outgoing messages
+  useEffect(() => {
+    if (
+      messages.length > 0 && 
+      messages[0].role === 'user' && 
+      messages[0].pending === true
+    ) {
+      setIsTyping(true);
+      messages[0].pending = false; // mark as sent
+      fetchData({messages: messages});
+    }
+  }, [messages]);
+
+  // handle incomming messages
+  useEffect(() => {
+    if (data && 
+        data.role === 'assistant' && 
+        data.content &&
+        messages.length > 0 &&
+        messages[0].role === 'user' &&
+        messages[0].pending === false
+      ) {
+      const aiMessage: Message = {
+        id: `ai-${Date.now()}`,
+        role: data.role,
+        content: data.content,
+        pending: false,
+      }
+      setMessages((prev) => [aiMessage, ...prev]);
+      setIsTyping(false);
+      setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
+    }
+  }, [data]);
 
   return (
     <SafeAreaView style={{
