@@ -35,7 +35,6 @@ export default function ChatScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
 
   const [input, setInput] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
   const bubblesRef = useRef<BubblesArrayHandle>(null);
 
   const canSend = input.trim().length > 0;
@@ -66,7 +65,6 @@ export default function ChatScreen() {
       messages[0].role === 'user' && 
       messages[0].pending === true
     ) {
-      setIsTyping(true);
       messages[0].pending = false; // mark as sent
       fetchData({messages: messages});
     }
@@ -88,7 +86,6 @@ export default function ChatScreen() {
         pending: false,
       }
       setMessages((prev) => [aiMessage, ...prev]);
-      setIsTyping(false);
       setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
     }
   }, [data]);
@@ -115,7 +112,7 @@ export default function ChatScreen() {
         <View style={[styles.wrapper, colorScheme === 'dark' ? styles.wrapperDark : null]}>
           <View style={[styles.bubblesContainer]}>
             <BubblesArray ref={bubblesRef} messages={messages} />
-            {isTyping && <TypingIndicator />}
+            {loading && <TypingIndicator />}
           </View>
           <View style={[styles.chatBoxContainer, colorScheme === 'dark' ? styles.chatBoxContainerDark : null, {paddingBottom: keyboardOpen ? insets.top + 10 : 0}]}>
             <ChatBox submitMessageHandler={sendMessage} textChangeHandler={setInput} />
