@@ -2,7 +2,7 @@ import { SingleBubble } from '@/components/atoms/single-bubble/single-bubble';
 import { Message } from '@/types/message';
 import { useRouter } from 'expo-router';
 import React, { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Platform, StyleSheet, View } from 'react-native';
 
 export interface BubblesArrayProps {
     messages: Message[];
@@ -61,7 +61,6 @@ export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({
 
     return (
         <View style={{ height: '100%' }}>
-            <Pressable onLongPress={() => router.push("/storybook")}><Text>Show Storybook</Text></Pressable>
             <FlatList
                 ref={listRef}
                 data={messages}
