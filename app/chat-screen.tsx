@@ -73,7 +73,7 @@ export default function ChatScreen() {
   // handle incomming messages
   useEffect(() => {
     if (data && 
-        data.role === 'assistant' && 
+        data.role !== 'user' && 
         data.content &&
         messages.length > 0 &&
         messages[0].role === 'user' &&
