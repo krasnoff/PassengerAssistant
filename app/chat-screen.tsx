@@ -91,7 +91,7 @@ export default function ChatScreen() {
   }, [data]);
 
   return (
-    <SafeAreaView style={{
+    <SafeAreaView edges={['top']} style={{
         backgroundColor: colorScheme === 'dark' ? "black" : "white", 
         flex: 1, 
         paddingTop: 0,
@@ -101,20 +101,22 @@ export default function ChatScreen() {
       }}>
       {/* Solid background behind StatusBar for edge-to-edge */}
       
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
-      >
-        <StatusBar
+      <StatusBar
           style={colorScheme === 'dark' ? 'light' : 'dark'}
         />
+      <KeyboardAvoidingView
+        style={{ flex: 1, width: '100%' }}
+        behavior={Platform.OS === 'ios' ? 'padding' : (keyboardOpen ? 'height' : undefined)}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
+      >
+        
         <View style={[styles.wrapper, colorScheme === 'dark' ? styles.wrapperDark : null]}>
           <View style={[styles.bubblesContainer]}>
             <BubblesArray ref={bubblesRef} messages={messages} />
             {loading && <TypingIndicator />}
           </View>
-          <View style={[styles.chatBoxContainer, colorScheme === 'dark' ? styles.chatBoxContainerDark : null, {paddingBottom: keyboardOpen ? insets.top + 10 : 0}]}>
+          {/* Removed extra paddingBottom when keyboard opens (was using insets.top causing large gap). */}
+          <View style={[styles.chatBoxContainer, colorScheme === 'dark' ? styles.chatBoxContainerDark : null]}>
             <ChatBox submitMessageHandler={sendMessage} textChangeHandler={setInput} />
           </View>
         </View>
@@ -129,8 +131,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column', 
     justifyContent: 'flex-end', 
     backgroundColor: '#F0F0F3',
-    marginRight: 5,
-    marginLeft: 5,
+    width: '100%'
   },
   wrapperDark: {
     backgroundColor: '#2C2D3A'
@@ -147,6 +148,6 @@ const styles = StyleSheet.create({
   bubblesContainer: {
     justifyContent: "flex-end",
     paddingHorizontal: 16,
-    paddingTop: 12
+    paddingTop: 0
   }
 });
