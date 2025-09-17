@@ -7,10 +7,11 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 export interface SingleBubbleProps {
     message: Message;
     isMe: boolean;
+    isTool: boolean;
     isFirstAfterOther?: boolean;
 }
 
-export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFirstAfterOther }: SingleBubbleProps) => {
+export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFirstAfterOther, isTool }: SingleBubbleProps) => {
     const alignStyle = isMe ? styles.meRow : styles.themRow;
     const bubbleStyle = isMe ? styles.meBubble : styles.themBubble;
     const corner = isMe ? styles.meCorner : styles.themCorner;
@@ -18,12 +19,13 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
 
     return (
         <View style={[styles.row, alignStyle]}>
-            {!isMe && isFirstAfterOther && (
+            {!isTool &&!isMe && isFirstAfterOther && (
                 <View style={styles.marginTop}>
                     
                 </View>
             )}
 
+            {!isTool && (
             <View 
                 style={[styles.bubble, bubbleStyle, corner, isMe && styles.alignSelfRight]} 
                 accessibilityRole="text"
@@ -39,6 +41,11 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
                     {message.error && <Text style={styles.errorText}>• {message.error}</Text>}
                 </View>
             </View>
+            )}
+
+            {isTool && (
+                <View><Text>Tool Message</Text></View>
+            )}
         </View>
     );
 };

@@ -1,1 +1,1 @@
-export type RoleType = "user" | "assistant" | "system";
+export type RoleType = "user" | "assistant" | "system" | "tool";
