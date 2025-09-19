@@ -26,21 +26,21 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-  <Stack initialRouteName="chat/index" screenOptions={{
-          headerStyle: {
-            backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG,
-          },
-          headerTintColor: '#fff',
-          headerTitleAlign: 'center',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-            fontSize: 24,
-          }
-      }}>
-  {/* Chat is the first screen */}
-  <Stack.Screen name="chat/index" options={{ title: 'Chat', headerShown: false }} />
-        <Stack.Screen name="storybook" options={{ title: 'storybook', headerShown: false }} />
-      </Stack>
+      <Stack initialRouteName="chat/index" screenOptions={{
+              headerStyle: {
+                backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG,
+              },
+              headerTintColor: '#fff',
+              headerTitleAlign: 'center',
+              headerTitleStyle: {
+                fontWeight: 'bold',
+                fontSize: 24,
+              }
+          }}>
+      {/* Chat is the first screen */}
+      <Stack.Screen name="chat/index" options={{ title: 'Chat', headerShown: false }} />
+            <Stack.Screen name="storybook" options={{ title: 'storybook', headerShown: false }} />
+          </Stack>
     </SafeAreaProvider>
   );
 }
