@@ -21,6 +21,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     submitMessageHandler: () => {},
+    textChangeHandler: () => {},
   },
   render: (args) => {
     const [value, setValue] = useState('');

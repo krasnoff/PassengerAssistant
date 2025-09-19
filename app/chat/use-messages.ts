@@ -1,0 +1,102 @@
+import { BubblesArrayHandle } from "@/components/molecules/bubbles-array/bubbles-array";
+import { Methods } from "@/enums/methods.enum";
+import useFetchData from "@/hooks/use-fetch-data";
+import { LocationCoord } from "@/types/location";
+import { Message } from "@/types/message";
+import { getVerifiedLocation } from "@/utils/verifyLocationTime";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+const useMessages = () => {
+    const [input, setInput] = useState("");
+    const [messages, setMessages] = useState<Message[]>([]);
+    const [currentTime, setCurrentTime] = useState<string | null>(null);
+    const [location, setLocation] = useState<LocationCoord | null>(null);
+    const { data, error, loading, fetchData } = useFetchData('api/actions', Methods.POST, {});
+    const bubblesRef = useRef<BubblesArrayHandle>(null);
+    
+    const canSend = input.trim().length > 0;
+    
+    // initiate sending a message
+    const sendMessage = useCallback(async () => {
+        if (!canSend) return;
+
+        const text = input.trim();
+        setInput("");
+
+        const tempId = `local-${Date.now()}`;
+        const userMessage: Message = {
+            id: tempId,
+            role: "user",
+            content: text,
+            pending: true,
+        };
+
+        setMessages((prev) => [userMessage, ...prev]);
+        setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
+    }, [canSend, input]);
+
+    // handle outgoing messages
+    useEffect(() => {
+        if (
+            messages.length > 0 &&
+            messages[0].role === 'user' &&
+            messages[0].pending === true
+        ) {
+            messages[0].pending = false; // mark as sent
+            fetchData({
+                args: {
+                    coordinates: location,
+                    currentTime: currentTime
+                },
+                messages: messages.map(element => {
+                    return { role: element.role, content: element.content }
+                })
+            });
+        }
+    }, [messages]);
+
+    // handle incomming messages
+    useEffect(() => {
+        if (data &&
+            data.role !== 'user' &&
+            data.content &&
+            messages.length > 0 &&
+            messages[0].role === 'user' &&
+            messages[0].pending === false
+        ) {
+            const aiMessage: Message = {
+                id: `ai-${Date.now()}`,
+                role: data.role,
+                content: data.content,
+                pending: false,
+            }
+            setMessages((prev) => [aiMessage, ...prev]);
+            setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
+        }
+    }, [data]);
+
+    const runChecks = async () => {
+        try {
+          const loc = await getVerifiedLocation({ requiredAccuracyM: 50, maxAgeMs: 15_000 });
+          setLocation({ latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude } });
+          console.log(
+            `Location: lat=${loc.coords.latitude}, lon=${loc.coords.longitude}, ${loc.detail}, verified=${loc.verified}`
+          );
+        } catch (e: any) {
+          console.log(`Location error: ${e?.message ?? String(e)}`);
+        }
+    
+        // Current UTC time as Date object
+        const now = new Date();
+    
+        // ISO 8601 UTC string (e.g., "2025-09-17T06:22:15.123Z")
+        const utcString = now.toISOString();
+    
+        setCurrentTime(utcString);
+        console.log(`Device UTC time: ${utcString}`);
+    };
+
+    return { loading, messages, setInput, sendMessage, bubblesRef, setCurrentTime, runChecks };
+}
+
+export default useMessages

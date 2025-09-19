@@ -31,19 +31,19 @@ export const Default: Story = {
             {
                 id: "m3",
                 role: "assistant",
-                text: "Hey! I’m your AI. Ask me anything 🤖",
+                content: "Hey! I’m your AI. Ask me anything 🤖",
                 createdAt: Date.now() - 1000 * 60 * 60 * 2,
             },
             {
                 id: "m2",
                 role: "user",
-                text: "Great—can you help me draft a message?",
+                content: "Great—can you help me draft a message?",
                 createdAt: Date.now() - 1000 * 60 * 60 * 2 + 30_000,
             },
             {
                 id: "m1",
                 role: "assistant",
-                text: "Sure. What tone are you going for?",
+                content: "Sure. What tone are you going for?",
                 createdAt: Date.now() - 1000 * 60 * 60 * 2 + 60_000,
             },
         ]
