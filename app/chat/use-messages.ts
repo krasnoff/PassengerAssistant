@@ -76,22 +76,28 @@ const useMessages = () => {
     }, [data]);
 
     const runChecks = async () => {
-        try {
-          const loc = await getVerifiedLocation({ requiredAccuracyM: 50, maxAgeMs: 15_000 });
-          setLocation({ latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude } });
-          console.log(
-            `Location: lat=${loc.coords.latitude}, lon=${loc.coords.longitude}, ${loc.detail}, verified=${loc.verified}`
-          );
-        } catch (e: any) {
-          console.log(`Location error: ${e?.message ?? String(e)}`);
-        }
-    
+        const USE_MOCK = __DEV__;
+
+        if (USE_MOCK) {
+            setLocation({ latLng: { latitude: 40.72907716964066, longitude: -73.86176904146028 } });
+        } else {
+            try {
+                const loc = await getVerifiedLocation({ requiredAccuracyM: 50, maxAgeMs: 15_000 });
+                setLocation({ latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude } });
+                console.log(
+                    `Location: lat=${loc.coords.latitude}, lon=${loc.coords.longitude}, ${loc.detail}, verified=${loc.verified}`
+                );
+            } catch (e: any) {
+                console.log(`Location error: ${e?.message ?? String(e)}`);
+            }
+        }     
+
         // Current UTC time as Date object
         const now = new Date();
-    
+
         // ISO 8601 UTC string (e.g., "2025-09-17T06:22:15.123Z")
         const utcString = now.toISOString();
-    
+
         setCurrentTime(utcString);
         console.log(`Device UTC time: ${utcString}`);
     };

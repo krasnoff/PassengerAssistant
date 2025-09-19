@@ -26,7 +26,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <Stack screenOptions={{
+  <Stack initialRouteName="chat/index" screenOptions={{
           headerStyle: {
             backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG,
           },
@@ -37,7 +37,8 @@ export default function RootLayout() {
             fontSize: 24,
           }
       }}>
-        <Stack.Screen name="chat-screen" options={{ title: 'Home', headerShown: false }} />
+  {/* Chat is the first screen */}
+  <Stack.Screen name="chat/index" options={{ title: 'Chat', headerShown: false }} />
         <Stack.Screen name="storybook" options={{ title: 'storybook', headerShown: false }} />
       </Stack>
     </SafeAreaProvider>
