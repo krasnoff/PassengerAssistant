@@ -1,7 +1,6 @@
 import { BubblesArrayHandle } from "@/components/molecules/bubbles-array/bubbles-array";
 import { Methods } from "@/enums/methods.enum";
 import useFetchData from "@/hooks/use-fetch-data";
-import { LocationCoord } from "@/types/location";
 import { Message } from "@/types/message";
 import { getVerifiedLocation } from "@/utils/verifyLocationTime";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -9,8 +8,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const useMessages = () => {
     const [input, setInput] = useState("");
     const [messages, setMessages] = useState<Message[]>([]);
-    const [currentTime, setCurrentTime] = useState<string | null>(null);
-    const [location, setLocation] = useState<LocationCoord | null>(null);
+    // const [currentTime, setCurrentTime] = useState<string | null>(null);
+    // [location, setLocation] = useState<LocationCoord | null>(null);
     const { data, error, loading, fetchData } = useFetchData('api/actions', Methods.POST, {});
     const bubblesRef = useRef<BubblesArrayHandle>(null);
     
@@ -23,7 +22,7 @@ const useMessages = () => {
         const text = input.trim();
         setInput("");
 
-        const tempId = `local-${Date.now()}`;
+        const tempId = Date.now().toString();
         const userMessage: Message = {
             id: tempId,
             role: "user",
@@ -37,22 +36,24 @@ const useMessages = () => {
 
     // handle outgoing messages
     useEffect(() => {
-        if (
-            messages.length > 0 &&
-            messages[0].role === 'user' &&
-            messages[0].pending === true
-        ) {
-            messages[0].pending = false; // mark as sent
-            fetchData({
-                args: {
-                    coordinates: location,
-                    currentTime: currentTime
-                },
-                messages: messages.map(element => {
-                    return { role: element.role, content: element.content }
-                })
-            });
-        }
+        const maybeSend = async () => {
+            if (
+                messages.length > 0 &&
+                messages[0].role === 'user' &&
+                messages[0].pending === true
+            ) {
+                messages[0].pending = false; // mark as sent
+                const  context  = await runChecks();
+                fetchData({
+                    args: context,
+                    messages: messages.sort((a, b) => a.id.localeCompare(b.id)).map(element => {
+                        return { role: element.role, content: element.content }
+                    })
+                });
+            }
+        };
+
+        maybeSend();
     }, [messages]);
 
     // handle incomming messages
@@ -65,7 +66,7 @@ const useMessages = () => {
             messages[0].pending === false
         ) {
             const aiMessage: Message = {
-                id: `ai-${Date.now()}`,
+                id: Date.now().toString(),
                 role: data.role,
                 content: data.content,
                 pending: false,
@@ -76,14 +77,15 @@ const useMessages = () => {
     }, [data]);
 
     const runChecks = async () => {
-        const USE_MOCK = __DEV__;
+        let location = null;
+        let currentTime = null;
 
-        if (USE_MOCK) {
-            setLocation({ latLng: { latitude: 40.72907716964066, longitude: -73.86176904146028 } });
+        if (__DEV__) {
+            location = { latLng: { latitude: 40.72907716964066, longitude: -73.86176904146028 } };
         } else {
             try {
                 const loc = await getVerifiedLocation({ requiredAccuracyM: 50, maxAgeMs: 15_000 });
-                setLocation({ latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude } });
+                location = { latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude } };
                 console.log(
                     `Location: lat=${loc.coords.latitude}, lon=${loc.coords.longitude}, ${loc.detail}, verified=${loc.verified}`
                 );
@@ -98,11 +100,14 @@ const useMessages = () => {
         // ISO 8601 UTC string (e.g., "2025-09-17T06:22:15.123Z")
         const utcString = now.toISOString();
 
-        setCurrentTime(utcString);
-        console.log(`Device UTC time: ${utcString}`);
+        // setCurrentTime(utcString);
+        currentTime = utcString;
+
+        return {args: { location, currentTime }};
+        
     };
 
-    return { loading, messages, setInput, sendMessage, bubblesRef, setCurrentTime, runChecks };
+    return { loading, messages, setInput, sendMessage, bubblesRef, runChecks };
 }
 
 export default useMessages

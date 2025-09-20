@@ -2,7 +2,6 @@ import { TypingIndicator } from "@/components/atoms/typing-indicator/typing-indi
 import { BubblesArray } from "@/components/molecules/bubbles-array/bubbles-array";
 import { ChatBox } from "@/components/molecules/chat-box/chat-box";
 import { useHeaderHeight } from "@react-navigation/elements";
-import { useIsFocused } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from "react";
 import { Keyboard, KeyboardAvoidingView, Platform, StyleSheet, useColorScheme, View } from "react-native";
@@ -15,8 +14,7 @@ export default function ChatScreen() {
   const headerHeight = useHeaderHeight();
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const colorScheme = useColorScheme();
-  const isFocused = useIsFocused();
-  
+    
   const { loading, messages, setInput, sendMessage, bubblesRef, runChecks } = useMessages();
   
   // on load lifecycle
@@ -30,15 +28,6 @@ export default function ChatScreen() {
       hideSub.remove();
     };
   }, []);
-
-  // run checks every 10s while screen is focused/displayed
-  useEffect(() => {
-    if (!isFocused) return; // only when this screen is actually visible
-    // run immediately
-    runChecks();
-    const id = setInterval(runChecks, 10_000);
-    return () => clearInterval(id);
-  }, [isFocused]);
 
   return (
     <SafeAreaView edges={['top']} style={{
