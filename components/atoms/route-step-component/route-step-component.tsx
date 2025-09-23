@@ -1,44 +1,33 @@
+import AngleLeftSvgComponent from "@/components/svgIcons/angle-left";
 import AngleRightSvgComponent from "@/components/svgIcons/angle-right";
 import { Step } from "@/types/steps";
 import { Image } from 'expo-image';
-import { useRef } from "react";
-import { Dimensions, StyleSheet, Text, View } from "react-native";
-import { useSharedValue } from "react-native-reanimated";
-import Carousel, {
-    ICarouselInstance,
-    Pagination,
-} from "react-native-reanimated-carousel";
+import { useRef, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Carousel, { ICarouselInstance } from "react-native-reanimated-carousel";
 
 export interface RouteStepComponentProps {
     singleStep: Step[]
 }
 
-const data = [...new Array(6).keys()];
-const width = Dimensions.get("window").width;
-
 export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => {
     const normalizedUri = (uri: string) => uri.startsWith('//') ? `https:${uri}` : uri;
     const ref = useRef<ICarouselInstance>(null);
-    const progress = useSharedValue<number>(0);
+    const [carouselWidth, setCarouselWidth] = useState(0);
+    const [carouselHeight, setCarouselHeight] = useState(0);
+    const [selectedItem, setSelectedItem] = useState(0);
 
-    const onPressPagination = (index: number) => {
-        ref.current?.scrollTo({
-            /**
-             * Calculate the difference between the current index and the target index
-             * to ensure that the carousel scrolls to the nearest index
-             */
-            count: index - progress.value,
-            animated: true,
-        });
-    };
-    
     return (
         <View style={styles.wrapperOuter}>
             <View style={styles.wrapper}>
                 {singleStep.map((step, index) => (
-                    <View
+                    <Pressable
                         key={index}
-                        style={styles.stepItem}
+                        style={{
+                            ...styles.stepItem,
+                            ...(index === selectedItem ? styles.stepItemSelected : {}), // Highlight the first step as selected for demo
+                        }}
+                        onPress={() => { ref.current?.scrollTo({ index, animated: true }); }}
                     >
                         {/* Future step content can go here (icons/text/etc.) */}
                         <View style={styles.stepItemIcons}>
@@ -59,36 +48,66 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                             }}>{step.transitDetails?.transitLine?.nameShort }</Text>}
                         </View>
                         
-                    </View>
+                    </Pressable>
                 ))}
             </View>
-            <View style={styles.carouselItem}>
-                <Carousel
-                    ref={ref}
-                    height={50}
-                    width={300}
-                    data={data}
-                    onProgressChange={progress}
-                    renderItem={({ index }) => (
-                    <View
-                        style={{
-                        flex: 1,
-                        borderWidth: 1,
-                        justifyContent: "center",
-                        }}
-                    >
-                        <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text>
-                    </View>
+            <View style={styles.carouselWrapper}>
+                <Pressable
+                    android_ripple={{ color: 'rgba(0,0,0,0.25)', borderless: false, radius: 36, foreground: true }}
+                    style={({ pressed }) => [styles.navButton, pressed && styles.navButtonPressed]}
+                    onPress={() => {
+                        ref.current?.scrollTo({ count: -1, animated: true });
+                    }}
+                    accessibilityRole="button"
+                    accessibilityLabel="Previous"
+                >
+                    <AngleLeftSvgComponent style={{ width: 20, height: 20 }} />
+                </Pressable>
+                <View
+                    style={styles.carouselItem}
+                    onLayout={e => {
+                        setCarouselWidth(e.nativeEvent.layout.width);
+                        setCarouselHeight(e.nativeEvent.layout.height);
+                    }}
+                >
+                    {carouselWidth > 0 && (
+                        <>
+                            <Carousel
+                                ref={ref}
+                                height={carouselHeight}
+                                width={carouselWidth}
+                                data={singleStep}
+                                onSnapToItem={(index) => {
+                                    // console.log('Progress changed new new:', index);
+                                    setSelectedItem(index);
+                                }}
+                                renderItem={({ index }) => (
+                                    <View
+                                        style={{
+                                            flex: 1,
+                                            borderWidth: 1,
+                                            justifyContent: "center",
+                                        }}
+                                    >
+                                        <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text>
+                                    </View>
+                                )}
+                            />
+                            
+                        </>
                     )}
-                />
-            
-                <Pagination.Basic
-                    progress={progress}
-                    data={data}
-                    dotStyle={{ backgroundColor: "rgba(0,0,0,0.2)", borderRadius: 50 }}
-                    containerStyle={{ gap: 5, marginTop: 10 }}
-                    onPress={onPressPagination}
-                />
+                </View>
+                <Pressable
+                    android_ripple={{ color: 'rgba(0,0,0,0.25)', borderless: false, radius: 36, foreground: true }}
+                    style={({ pressed }) => [styles.navButton, pressed && styles.navButtonPressed]}
+                    onPress={() => {
+                        ref.current?.scrollTo({ count: 1, animated: true });
+                    }}
+                    accessibilityRole="button"
+                    accessibilityLabel="Next"
+                >
+                    <AngleRightSvgComponent style={{ width: 20, height: 20 }} />
+                </Pressable>
             </View>
         </View>
     );
@@ -110,9 +129,28 @@ export const styles = StyleSheet.create({
         // Provide a minimum size placeholder so horizontal layout is visible while empty
         minHeight: 20,
         minWidth: 20,
+        borderColor: '#FFFFFF',
+        borderWidth: 1,
+        padding: 5,
+        borderRadius: 5,
+    },
+    stepItemSelected: {
+        borderColor: '#000000',
+        borderWidth: 1,
     },
     stepItemIcons: {
         flexDirection: 'row'
+    },
+    iconPressable: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginRight: 4,
+        borderRadius: 20,
+        overflow: 'hidden',
+        backgroundColor: '#FFFFFF',        
+    },
+    iconPressablePressed: {
+        backgroundColor: '#F0F0F0',
     },
     nameShortIcon: {
         fontFamily: 'Roboto',
@@ -123,11 +161,27 @@ export const styles = StyleSheet.create({
         textAlign: 'center',
         textAlignVertical: 'center',
     },
+    carouselWrapper: {
+        flexDirection: 'row', 
+        alignItems: 'center', 
+        width: '100%',
+        backgroundColor: '#FFFFFF',
+        height: 100,
+    },
+    navButton: {
+        padding: 12,
+        borderRadius: 28,
+        overflow: 'hidden', // needed for ripple clipping on Android
+        backgroundColor: '#FFFFFF',        
+    },
+    navButtonPressed: {
+        backgroundColor: '#E8E8E8',
+    },
     carouselItem: {
         backgroundColor: '#FFFFFF',
-        height: 90,
-        paddingTop:10,
+        flex: 1,
         width: '100%',
+        height: 100,
         alignItems: 'center',
     },
 });
