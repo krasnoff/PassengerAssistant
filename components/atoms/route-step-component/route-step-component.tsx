@@ -71,30 +71,27 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                     }}
                 >
                     {carouselWidth > 0 && (
-                        <>
-                            <Carousel
-                                ref={ref}
-                                height={carouselHeight}
-                                width={carouselWidth}
-                                data={singleStep}
-                                onSnapToItem={(index) => {
-                                    // console.log('Progress changed new new:', index);
-                                    setSelectedItem(index);
-                                }}
-                                renderItem={({ index }) => (
-                                    <View
-                                        style={{
-                                            flex: 1,
-                                            borderWidth: 1,
-                                            justifyContent: "center",
-                                        }}
-                                    >
-                                        <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text>
-                                    </View>
-                                )}
-                            />
-                            
-                        </>
+                        <Carousel
+                            ref={ref}
+                            height={carouselHeight}
+                            width={carouselWidth}
+                            data={singleStep}
+                            onSnapToItem={(index) => {
+                                // console.log('Progress changed new new:', index);
+                                setSelectedItem(index);
+                            }}
+                            renderItem={({ index }) => (
+                                <View
+                                    style={{
+                                        flex: 1,
+                                        borderWidth: 1,
+                                        justifyContent: "center",
+                                    }}
+                                >
+                                    <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text>
+                                </View>
+                            )}
+                        />
                     )}
                 </View>
                 <Pressable
