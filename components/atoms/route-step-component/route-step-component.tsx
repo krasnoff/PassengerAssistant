@@ -84,12 +84,16 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                                 <View
                                     style={{
                                         flex: 1,
-                                        borderWidth: 1,
                                         justifyContent: "center",
+                                        alignItems: "flex-start",
                                     }}
                                 >
-                                    <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text>
-                                </View>
+                                    {/* <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text> */}
+                                    <Text>Route: {singleStep[index].transitDetails?.transitLine?.name}</Text>
+                                    <Text>Departure: {singleStep[index].transitDetails?.stopDetails?.departureStop?.name} at {singleStep[index].transitDetails?.localizedValues?.departureTime?.time.text}</Text>
+                                    <Text>Arrival: {singleStep[index].transitDetails?.stopDetails?.arrivalStop?.name} at {singleStep[index].transitDetails?.localizedValues?.arrivalTime?.time.text}</Text>
+                                    <Text>Type: {singleStep[index].transitDetails?.transitLine?.vehicle?.name?.text}</Text>
+                                 </View>
                             )}
                         />
                     )}
