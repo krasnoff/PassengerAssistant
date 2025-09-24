@@ -1,5 +1,5 @@
 export interface Step {
-  transitDetails: TransitDetails
+  transitDetails?: TransitDetails
 }
 
 export interface TransitDetails {
