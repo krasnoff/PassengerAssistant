@@ -19,11 +19,7 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
 
     return (
         <View style={[styles.row, alignStyle]}>
-            {!isTool &&!isMe && isFirstAfterOther && (
-                <View style={styles.marginTop}>
-                    
-                </View>
-            )}
+            
 
             {!isTool && (
             <View 

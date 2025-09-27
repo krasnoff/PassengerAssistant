@@ -77,15 +77,15 @@ const useMessages = () => {
     }, [data]);
 
     const runChecks = async () => {
-        let location = null;
+        let coordinates = null;
         let currentTime = null;
 
         if (__DEV__) {
-            location = { latLng: { latitude: 40.72907716964066, longitude: -73.86176904146028 } };
+            coordinates = { latLng: { latitude: 40.72907716964066, longitude: -73.86176904146028 } };
         } else {
             try {
                 const loc = await getVerifiedLocation({ requiredAccuracyM: 50, maxAgeMs: 15_000 });
-                location = { latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude } };
+                coordinates = { latLng: { latitude: loc.coords.latitude, longitude: loc.coords.longitude }};
                 console.log(
                     `Location: lat=${loc.coords.latitude}, lon=${loc.coords.longitude}, ${loc.detail}, verified=${loc.verified}`
                 );
@@ -103,11 +103,11 @@ const useMessages = () => {
         // setCurrentTime(utcString);
         currentTime = utcString;
 
-        return {args: { location, currentTime }};
+        return { coordinates, currentTime };
         
     };
 
-    return { loading, messages, setInput, sendMessage, bubblesRef, runChecks };
+    return { loading, messages, setInput, sendMessage, bubblesRef };
 }
 
 export default useMessages

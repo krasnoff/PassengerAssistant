@@ -15,7 +15,7 @@ export default function ChatScreen() {
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const colorScheme = useColorScheme();
     
-  const { loading, messages, setInput, sendMessage, bubblesRef, runChecks } = useMessages();
+  const { loading, messages, setInput, sendMessage, bubblesRef } = useMessages();
   
   // on load lifecycle
   // check location and time
