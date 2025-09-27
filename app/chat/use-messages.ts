@@ -14,6 +14,17 @@ const useMessages = () => {
     const bubblesRef = useRef<BubblesArrayHandle>(null);
     
     const canSend = input.trim().length > 0;
+
+    const sortMessage = (unsortedMessages: Message[]) => {
+        unsortedMessages = unsortedMessages.sort((a, b) => b.id.localeCompare(a.id));
+        setMessages(unsortedMessages);
+        setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
+    }
+    
+    const insertMessage = (message: Message) => {
+        let newmessage = [message, ...messages];
+        sortMessage(newmessage);
+    }
     
     // initiate sending a message
     const sendMessage = useCallback(async () => {
@@ -30,8 +41,7 @@ const useMessages = () => {
             pending: true,
         };
 
-        setMessages((prev) => [userMessage, ...prev]);
-        setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
+        insertMessage(userMessage);
     }, [canSend, input]);
 
     // handle outgoing messages
@@ -50,6 +60,9 @@ const useMessages = () => {
                         return { role: element.role, content: element.content }
                     })
                 });
+
+                let newmessage = [...messages];
+                sortMessage(newmessage);
             }
         };
 
@@ -71,8 +84,7 @@ const useMessages = () => {
                 content: data.content,
                 pending: false,
             }
-            setMessages((prev) => [aiMessage, ...prev]);
-            setTimeout(() => bubblesRef.current?.scrollToBottom(), 50);
+            insertMessage(aiMessage);
         }
     }, [data]);
 
