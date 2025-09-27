@@ -64,7 +64,7 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                     <AngleLeftSvgComponent style={{ width: 20, height: 20 }} />
                 </Pressable>
                 <View
-                    style={styles.carouselItem}
+                    style={{ ...styles.carouselItem }}
                     onLayout={e => {
                         setCarouselWidth(e.nativeEvent.layout.width);
                         setCarouselHeight(e.nativeEvent.layout.height);
@@ -121,9 +121,10 @@ export const styles = StyleSheet.create({
     wrapper: {
         width: '100%',
         padding: 10,
-        backgroundColor: '#FFFFFF',
+        paddingBottom: 0,
         flexDirection: 'row',
         alignItems: 'center',
+        borderWidth: 0
     },
     stepItem: {
         marginRight: 10,
@@ -182,7 +183,9 @@ export const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF',
         flex: 1,
         width: '100%',
-        height: 100,
+        minHeight: 80,
+        maxHeight: 80,
         alignItems: 'center',
+        borderWidth: 0,
     },
 });
