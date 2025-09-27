@@ -8,8 +8,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const useMessages = () => {
     const [input, setInput] = useState("");
     const [messages, setMessages] = useState<Message[]>([]);
-    // const [currentTime, setCurrentTime] = useState<string | null>(null);
-    // [location, setLocation] = useState<LocationCoord | null>(null);
     const { data, error, loading, fetchData } = useFetchData('api/actions', Methods.POST, {});
     const bubblesRef = useRef<BubblesArrayHandle>(null);
     
