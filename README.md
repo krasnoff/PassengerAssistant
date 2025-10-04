@@ -1,63 +1,28 @@
-# Welcome to your Expo app 👋
+## Disclaimer & License
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**All Rights Reserved — Demonstration Only**
 
-## Get started
+This repository and its contents are provided **solely for demonstration and educational review**.  
+It is **not** free software and **not** open-source.
 
-1. Install dependencies
+### What you’re allowed to do
+- View the code in this repository.
+- Clone and run it locally **for evaluation purposes only**.
 
-   ```bash
-   npm install
-   ```
+### What you’re **not** allowed to do
+- **No** commercial use or production use.
+- **No** copying, modifying, merging, translating, or creating derivative works.
+- **No** publishing, redistributing, sublicensing, or selling any part of the code.
+- **No** integrating this code into other projects, products, or services.
 
-2. Start the app
+### No Warranty
+This software is provided **“AS IS”**, without warranties of any kind, express or implied.  
+Use at your own risk.
 
-   ```bash
-   npx expo start
-   ```
+### Licensing / Permission
+If you want to use this code beyond the limitations above, **contact the author for a separate license**:
+- Author: _Your Name_
+- Contact: _your@email_
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-
-## Safe area usage
-
-This app uses `react-native-safe-area-context` for insets and safe area rendering:
-
-- The root layout (`app/_layout.tsx`) wraps the app with `SafeAreaProvider`.
-- Screens use `SafeAreaView` and `useSafeAreaInsets` from `react-native-safe-area-context`. The deprecated `SafeAreaView` from `react-native` is not used.
-
-If you add new screens, prefer importing from `react-native-safe-area-context`:
-
-```tsx
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-```
+By accessing or using any part of this repository, you agree to the terms above.  
+If you do not agree, do not use this repository.
