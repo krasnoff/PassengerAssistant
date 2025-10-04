@@ -4,6 +4,7 @@ import { Stack } from "expo-router";
 import * as Updates from 'expo-updates';
 import { useEffect } from "react";
 import { I18nManager, Platform, StatusBar as RNStatusBar, useColorScheme } from "react-native";
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const STATUSBAR_HEIGHT = Platform.OS === 'ios' ? 44 : RNStatusBar.currentHeight || Constants.statusBarHeight || 24;
@@ -25,22 +26,24 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <SafeAreaProvider>
-      <Stack initialRouteName="chat/index" screenOptions={{
-              headerStyle: {
-                backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG,
-              },
-              headerTintColor: '#fff',
-              headerTitleAlign: 'center',
-              headerTitleStyle: {
-                fontWeight: 'bold',
-                fontSize: 24,
-              }
-          }}>
-      {/* Chat is the first screen */}
-      <Stack.Screen name="chat/index" options={{ title: 'Chat', headerShown: false }} />
-            <Stack.Screen name="storybook" options={{ title: 'storybook', headerShown: false }} />
-          </Stack>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <Stack initialRouteName="chat/index" screenOptions={{
+                headerStyle: {
+                  backgroundColor: colorScheme === 'dark' ? STATUSBAR_BG_DARK : STATUSBAR_BG,
+                },
+                headerTintColor: '#fff',
+                headerTitleAlign: 'center',
+                headerTitleStyle: {
+                  fontWeight: 'bold',
+                  fontSize: 24,
+                }
+            }}>
+        {/* Chat is the first screen */}
+        <Stack.Screen name="chat/index" options={{ title: 'Chat', headerShown: false }} />
+              <Stack.Screen name="storybook" options={{ title: 'storybook', headerShown: false }} />
+            </Stack>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

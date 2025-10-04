@@ -13,13 +13,17 @@ export const RouteList = (({ routes }: RouteListProps) => {
     }
 
     return (
-        <ScrollView style={styles.wrapper}>
-            {routes.map((route, index) => (
-                <View key={index} style={styles.singleStepWrapper}>
-                    <RouteStepComponent singleStep={returnActiveSteps(route.legs[0])}></RouteStepComponent>
-                </View>
-            ))}
-        </ScrollView>
+        <>
+            {routes && routes.length > 0 && (
+                <ScrollView style={styles.wrapper}>
+                    {routes.map((route, index) => (
+                        <View key={index} style={styles.singleStepWrapper}>
+                            <RouteStepComponent singleStep={returnActiveSteps(route.legs[0])}></RouteStepComponent>
+                        </View>
+                    ))}
+                </ScrollView>
+            )}
+        </>
     );
 });
 

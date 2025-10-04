@@ -50,7 +50,6 @@ export const BubblesArray = forwardRef<BubblesArrayHandle, BubblesArrayProps>(({
                         message={item}
                         isMe={item.role === 'user'}
                         isTool={item.role === 'tool'}
-                        isFirstAfterOther={previous && previous.role !== item.role}
                     />
                 </View>
             );

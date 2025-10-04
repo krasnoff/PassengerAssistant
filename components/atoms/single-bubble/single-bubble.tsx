@@ -1,3 +1,4 @@
+import { RouteList } from '@/components/molecules/route-list/route-list';
 import { isRTL } from '@/types/is-rtl';
 import { Message } from '@/types/message';
 import { useRouter } from 'expo-router';
@@ -8,10 +9,9 @@ export interface SingleBubbleProps {
     message: Message;
     isMe: boolean;
     isTool: boolean;
-    isFirstAfterOther?: boolean;
 }
 
-export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFirstAfterOther, isTool }: SingleBubbleProps) => {
+export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isTool }: SingleBubbleProps) => {
     const alignStyle = isMe ? styles.meRow : styles.themRow;
     const bubbleStyle = isMe ? styles.meBubble : styles.themBubble;
     const corner = isMe ? styles.meCorner : styles.themCorner;
@@ -40,8 +40,13 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isFir
             )}
 
             {isTool && (
-                <View><Text>Tool Message</Text></View>
-            )}
+                <>
+                    {message.content[0]?.toolName === 'route' && (
+                        <RouteList routes={message.content[0].result.raw.routes} />
+                    )}
+                </>
+            )
+            }
         </View>
     );
 };

@@ -61,7 +61,7 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                     accessibilityRole="button"
                     accessibilityLabel="Previous"
                 >
-                    <AngleLeftSvgComponent style={{ width: 20, height: 20 }} />
+                    <AngleLeftSvgComponent style={{ width: 15, height: 20 }} />
                 </Pressable>
                 <View
                     style={{ ...styles.carouselItem }}
@@ -89,10 +89,10 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                                     }}
                                 >
                                     {/* <Text style={{ textAlign: "center", fontSize: 30 }}>{index}</Text> */}
-                                    <Text>Route: {singleStep[index].transitDetails?.transitLine?.name}</Text>
-                                    <Text>Departure: {singleStep[index].transitDetails?.stopDetails?.departureStop?.name} at {singleStep[index].transitDetails?.localizedValues?.departureTime?.time.text}</Text>
-                                    <Text>Arrival: {singleStep[index].transitDetails?.stopDetails?.arrivalStop?.name} at {singleStep[index].transitDetails?.localizedValues?.arrivalTime?.time.text}</Text>
-                                    <Text>Type: {singleStep[index].transitDetails?.transitLine?.vehicle?.name?.text}</Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">Route: {singleStep[index].transitDetails?.transitLine?.name}</Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">Departure: {singleStep[index].transitDetails?.stopDetails?.departureStop?.name} at {singleStep[index].transitDetails?.localizedValues?.departureTime?.time.text}</Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">Arrival: {singleStep[index].transitDetails?.stopDetails?.arrivalStop?.name} at {singleStep[index].transitDetails?.localizedValues?.arrivalTime?.time.text}</Text>
+                                    <Text numberOfLines={1} ellipsizeMode="tail">Type: {singleStep[index].transitDetails?.transitLine?.vehicle?.name?.text}</Text>
                                  </View>
                             )}
                         />
@@ -107,7 +107,7 @@ export const RouteStepComponent = (({ singleStep }: RouteStepComponentProps) => 
                     accessibilityRole="button"
                     accessibilityLabel="Next"
                 >
-                    <AngleRightSvgComponent style={{ width: 20, height: 20 }} />
+                    <AngleRightSvgComponent style={{ width: 15, height: 20 }} />
                 </Pressable>
             </View>
         </View>
