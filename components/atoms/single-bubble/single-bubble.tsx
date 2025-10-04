@@ -42,7 +42,7 @@ export const SingleBubble: React.FC<SingleBubbleProps> = ({ message, isMe, isToo
             {isTool && (
                 <>
                     {message.content[0]?.toolName === 'route' && (
-                        <RouteList routes={message.content[0].result.raw.routes} />
+                        <RouteList routes={message.content[0]?.result?.raw?.routes} />
                     )}
                 </>
             )
