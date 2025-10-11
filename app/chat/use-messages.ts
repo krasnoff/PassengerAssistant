@@ -23,7 +23,7 @@ const useMessages = () => {
         let newmessage = [message, ...messages];
         sortMessage(newmessage);
     }
-    
+
     // initiate sending a message
     const sendMessage = useCallback(async () => {
         if (!canSend) return;
@@ -117,7 +117,7 @@ const useMessages = () => {
         
     };
 
-    return { loading, messages, setInput, sendMessage, bubblesRef };
+    return { loading, messages, setInput, sendMessage, bubblesRef, error };
 }
 
 export default useMessages
