@@ -91,7 +91,10 @@ const useMessages = () => {
         let currentTime = null;
 
         if (__DEV__) {
+            // new york address
             coordinates = { latLng: { latitude: 40.72907716964066, longitude: -73.86176904146028 } };
+            // home address
+            coordinates = { latLng: { latitude: 32.33331, longitude: 34.85675 } };
         } else {
             try {
                 const loc = await getVerifiedLocation({ requiredAccuracyM: 50, maxAgeMs: 15_000 });
